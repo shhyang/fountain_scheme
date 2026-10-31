@@ -8,6 +8,7 @@ Configurable fountain code schemes built on `fountain_engine`.
 - **LDPC-LT Code**: LT codes with LDPC precode for improved decoding performance.
 - **HDPC-LT Code**: LT codes with HDPC (High-Density Parity Check) precode.
 - **Systematic Codes**: Systematic variants of LDPC-LT and HDPC codes, where source symbols appear unmodified in the output.
+- **RFC Raptor Codecs**: RFC 5053 Raptor-10 and RFC 6330 RaptorQ parameters, deterministic degree sets, precodes, and systematic codecs under `fountain_scheme::rfc`.
 
 ## Quick Start
 
@@ -26,21 +27,24 @@ let _hdpc_lt = HDPCLTCode::new_with_ideal_soliton(k, rng.clone());
 let mut sys = HDPCLTCode::new_with_ideal_soliton(k, rng.clone());
 sys.as_systematic();
 let _binary_hdpc = BinaryHDPCLTCode::new_with_ideal_soliton(k, rng);
+
+let _raptor10 = fountain_scheme::rfc::r10::Raptor10SysCode::new_with_default_setting(k);
+let _raptorq = fountain_scheme::rfc::rq::RaptorQSysCode::new_with_default_setting(k);
 ```
 
 ## Dependency
 
-Requires **`fountain_engine` 2.0** and **`fountain_utility` 2.0**:
+Requires **`fountain_engine` 2.1** and **`fountain_utility` 2.1**:
 
 ```toml
 [dependencies]
-fountain_scheme = "2.0.0"
-fountain_engine = "2.0.0"
-fountain_utility = "2.0.0"
+fountain_scheme = "2.1.0"
+fountain_engine = "2.1.0"
+fountain_utility = "2.1.0"
 ```
 
 ## License
 
-MIT License. See [LICENSE-MIT](LICENSE-MIT).
+MIT License. See [LICENSE-MIT](LICENSE-MIT) and [NOTICE](NOTICE).
 
 Copyright (c) 2025 Shenghao Yang. All rights reserved.

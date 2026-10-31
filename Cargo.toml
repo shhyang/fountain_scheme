@@ -1,6 +1,6 @@
 [package]
 name = "fountain_scheme"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2024"
 authors = ["Shenghao Yang"]
 license = "MIT"
@@ -10,10 +10,19 @@ documentation = "https://shhyang.github.io/fountain_docs/"
 keywords = ["fountain-code", "erasure-coding", "LT-code", "LDPC"]
 categories = ["algorithms", "encoding", "network-programming"]
 readme = "README.md"
+include = [
+    "src/**",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "LICENSE-MIT",
+    "NOTICE",
+]
 
 [dependencies]
-fountain_engine = "2.0.0"
-fountain_utility = "2.0.0"
+fountain_engine = "2.1.0"
+fountain_utility = "2.1.0"
 
 [dev-dependencies]
 serde_json = "1.0"

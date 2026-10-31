@@ -24,6 +24,8 @@ pub(crate) mod math_utils;
 pub mod parameters;
 /// LDPC and HDPC precode implementations.
 pub mod precodes;
+/// Standards-compliant Raptor-10 (RFC 5053) and RaptorQ (RFC 6330) codecs.
+pub mod rfc;
 
 pub mod types;
 

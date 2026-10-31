@@ -144,7 +144,7 @@ pub fn validate_hdpc_mul_data<T: HDPC + ?Sized>(
         manager.ensure_zero_one(id);
     }
 
-    hdpc.mul_data(&mut manager, params, &x_ids, &y_ids);
+    hdpc.mul_data(&mut manager, params, 0..kl, kl..kl + h);
 
     let result_mul_data: Vec<Vec<u8>> = y_ids
         .iter()
@@ -206,7 +206,7 @@ pub fn validate_hdpc_mul_data<T: HDPC + ?Sized>(
     for &id in &y_ids {
         manager.ensure_zero_one(id);
     }
-    hdpc.mul_data(&mut manager, params, &x_ids, &y_ids);
+    hdpc.mul_data(&mut manager, params, 0..al, al..al + h);
     let result_mul_data_2: Vec<Vec<u8>> = y_ids
         .iter()
         .map(|&id| manager.get_data_vector(id).to_vec())

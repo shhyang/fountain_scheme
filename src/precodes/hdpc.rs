@@ -15,38 +15,39 @@ impl HDPC for NoHDPC {}
 fn rq_mul_data(
     manager: &mut DataManager,
     params: &CodeParams,
-    x_ids: &[usize],
-    y_ids: &[usize],
+    x: std::ops::Range<usize>,
+    y: std::ops::Range<usize>,
     delta_column: &dyn Fn(usize) -> Vec<usize>,
 ) {
-    let m = x_ids.len();
-    let h = y_ids.len();
+    let m = x.len();
+    let h = y.len();
+    debug_assert_eq!(h, params.h);
     let kl = params.num_message_ldpc();
     let temp_id = manager.temp_data_id();
     //dbg!(&m, &h);
     //manager.ensure_zero(&[temp_id]);
-    manager.add_one_to_vector(x_ids[0], temp_id);
+    manager.add_one_to_vector(x.start, temp_id);
     for i in 0..m - 1 {
         //dbg!("mul_vector", &temp_id, manager.get_vector(temp_id));
         let j = delta_column(i)
             .iter()
-            .map(|&id| y_ids[id])
+            .map(|&id| y.start + id)
             .collect::<Vec<_>>();
         manager.broadcast_add_owned(temp_id, j);
         manager.multiply_alpha(temp_id);
-        manager.add_one_to_vector(x_ids[i + 1], temp_id);
+        manager.add_one_to_vector(x.start + i + 1, temp_id);
     }
     for i in m - 1..kl - 1 {
         let j = delta_column(i)
             .iter()
-            .map(|&id| y_ids[id])
+            .map(|&id| y.start + id)
             .collect::<Vec<_>>();
         manager.broadcast_add_owned(temp_id, j);
         manager.multiply_alpha(temp_id);
     }
     //dbg!("mul_vector", &temp_id, manager.get_vector(temp_id));
     for i in 0..h {
-        manager.add_one_to_vector(temp_id, y_ids[i]);
+        manager.add_one_to_vector(temp_id, y.start + i);
         manager.multiply_alpha(temp_id);
     }
     manager.remove(temp_id);
@@ -181,11 +182,11 @@ impl HDPC for GenericRQHDPC {
         &self,
         manager: &mut DataManager,
         params: &CodeParams,
-        x_ids: &[usize],
-        y_ids: &[usize],
+        x: std::ops::Range<usize>,
+        y: std::ops::Range<usize>,
     ) {
         let delta_column = |j: usize| (self.delta_column_fn)(j);
-        rq_mul_data(manager, params, x_ids, y_ids, &delta_column);
+        rq_mul_data(manager, params, x, y, &delta_column);
     }
 
     fn mul_binary(

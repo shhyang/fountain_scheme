@@ -2,6 +2,22 @@
 
 All notable changes to the published `fountain_scheme` crate are documented here.
 
+## [2.1.0] - 2026-10-31
+
+### Added
+
+- RFC 5053 Raptor-10 support under `rfc::r10`, including parameter generation, degree/triple generation, binary HDPC/LDPC precoding, and padded systematic codec aliases.
+- RFC 6330 RaptorQ support under `rfc::rq`, including the standard parameter table, deterministic tuple/degree-set generation, GF(256) HDPC/LDPC precoding, and padded systematic codec aliases.
+- MIT `NOTICE` and package `include` controls so the notice ships with the crate.
+
+### Changed
+
+- **`fountain_engine` dependency** bumped to **2.1.0**.
+- **`fountain_utility` dependency** bumped to **2.1.0**.
+- HDPC data operations use engine 2.1's contiguous `Range<usize>` data-ID spans.
+- `CodeScheme::create_degree_set_fn` implementations return the engine 2.1 `Vec<usize>` callback form.
+- RFC 6330 HDPC adapts its two-row delta-column callback to the published precode API's `Vec<usize>` signature.
+
 ## [2.0.0] - 2026-07-17
 
 ### Changed

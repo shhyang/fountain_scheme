@@ -9,8 +9,14 @@ use fountain_engine::algebra::linear_algebra::Vector;
 use fountain_engine::traits::HDPC;
 use fountain_engine::types::{CodeParams, GF2_FIELD_POLY};
 
-fn r10_mul_data(manager: &mut DataManager, h: usize, x_ids: &[usize], y_ids: &[usize]) {
-    let m = x_ids.len();
+fn r10_mul_data(
+    manager: &mut DataManager,
+    h: usize,
+    x: std::ops::Range<usize>,
+    y: std::ops::Range<usize>,
+) {
+    let m = x.len();
+    debug_assert_eq!(y.len(), h);
     let weight = if h % 2 == 0 { h / 2 } else { h.div_ceil(2) };
     let mut gray = Gray::new(h, weight);
     gray.with_column(m - 1);
@@ -18,23 +24,23 @@ fn r10_mul_data(manager: &mut DataManager, h: usize, x_ids: &[usize], y_ids: &[u
     let temp_id = manager.temp_data_id();
     //dbg!(&m, &h);
     //manager.ensure_zero(&[temp_id]);
-    manager.add_one_to_vector(x_ids[m - 1], temp_id);
+    manager.add_one_to_vector(x.start + m - 1, temp_id);
     for i in (0..m - 1).rev() {
         //dbg!("mul_vector", &temp_id, manager.get_vector(temp_id));
         let j = gray
             .previous_delta()
             .iter()
-            .map(|&id| y_ids[id])
+            .map(|&id| y.start + id)
             .collect::<Vec<_>>();
         manager.broadcast_add_owned(temp_id, j);
-        manager.add_one_to_vector(x_ids[i], temp_id);
+        manager.add_one_to_vector(x.start + i, temp_id);
     }
     //dbg!("mul_vector", &temp_id, manager.get_vector(temp_id));
     //let j = (0..weight).map(|i| y_ids[i]).collect::<Vec<_>>();
     let j = gray
         .current_column_positions()
         .iter()
-        .map(|&i| y_ids[i])
+        .map(|&i| y.start + i)
         .collect::<Vec<_>>();
     manager.broadcast_add_owned(temp_id, j);
     manager.remove(temp_id);
@@ -68,10 +74,10 @@ impl HDPC for R10HDPC {
         &self,
         manager: &mut DataManager,
         params: &CodeParams,
-        x_ids: &[usize],
-        y_ids: &[usize],
+        x: std::ops::Range<usize>,
+        y: std::ops::Range<usize>,
     ) {
-        r10_mul_data(manager, params.h, x_ids, y_ids);
+        r10_mul_data(manager, params.h, x, y);
     }
 
     fn mul_binary(
@@ -258,15 +264,13 @@ mod tests {
         for i in x_ids.clone() {
             data_manager.insert_data_vector(i, &matrix_x[i]);
         }
-        let mut y_ids = Vec::with_capacity(h);
-        for _ in 0..h {
-            y_ids.push(data_manager.temp_data_id());
-        }
+        let y_range = data_manager.temp_data_ids(h);
+        let y_ids = y_range.clone().collect::<Vec<usize>>();
         println!("x_ids: {x_ids:?}");
         println!("y_ids: {y_ids:?}");
 
         let hdpc = R10HDPC::new();
-        hdpc.mul_data(&mut data_manager, &params, &x_ids, &y_ids);
+        hdpc.mul_data(&mut data_manager, &params, 0..kl, y_range);
 
         for i in 0..h {
             println!("y_ids[{i}]: {:?}", data_manager.get_data_vector(y_ids[i]));
