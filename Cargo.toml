@@ -1,6 +1,6 @@
 [package]
 name = "fountain_scheme"
-version = "2.1.0"
+version = "2.2.1"
 edition = "2024"
 authors = ["Shenghao Yang"]
 license = "MIT"
@@ -21,8 +21,9 @@ include = [
 ]
 
 [dependencies]
-fountain_engine = "2.1.0"
-fountain_utility = "2.1.0"
+# GitHub-first until crates.io has engine/utility 2.2.0.
+fountain_engine = { git = "https://github.com/shhyang/fountain_engine.git", tag = "v2.2.0" }
+fountain_utility = { git = "https://github.com/shhyang/fountain_utility.git", tag = "v2.2.0" }
 
 [dev-dependencies]
 serde_json = "1.0"

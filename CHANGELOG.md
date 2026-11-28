@@ -2,6 +2,13 @@
 
 All notable changes to the published `fountain_scheme` crate are documented here.
 
+## [2.2.1] - 2026-11-28
+
+### Changed
+
+- Depends on `fountain_engine` **2.2.0** and `fountain_utility` **2.2.0**.
+- RFC RaptorQ (`rfc::rq`) and Raptor-10 (`rfc::r10`) retained.
+
 ## [2.1.0] - 2026-10-31
 
 ### Added
