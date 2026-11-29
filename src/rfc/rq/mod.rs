@@ -22,17 +22,13 @@ pub use tuple::generate_tuple;
 /// Re-export of [`crate::precodes::RQLDPC`] (RFC-aligned RaptorQ LDPC).
 pub use crate::precodes::RQLDPC;
 
-use fountain_utility::{PaddedDecoder, PaddedEncoder, PaddedRealSymbolSession};
+use crate::{PaddedDecoder, PaddedEncoder};
 
-/// Padding-aware RaptorQ encoder ([`fountain_utility::PaddedEncoder`]).
+/// Padding-aware RaptorQ encoder ([`crate::PaddedEncoder`]).
 pub type RaptorQEncoder = PaddedEncoder<RaptorQSysCode>;
 
-/// Padding-aware RaptorQ decoder ([`fountain_utility::PaddedDecoder`]).
+/// Padding-aware RaptorQ decoder ([`crate::PaddedDecoder`]).
 pub type RaptorQDecoder = PaddedDecoder<RaptorQSysCode>;
-
-/// [`RealSymbolSession`](fountain_utility::RealSymbolSession) for RFC 6330 padding.
-#[allow(non_upper_case_globals)]
-pub const RaptorQRealSymbolSession: PaddedRealSymbolSession = PaddedRealSymbolSession;
 
 /// Legacy generator module paths retained for existing callers.
 ///
@@ -51,7 +47,7 @@ pub mod generators {
     pub use super::rand::{rand, rand_mix};
     pub use super::scheme::{LDPCType, RaptorQSysCode};
     pub use super::tuple::generate_tuple;
-    pub use super::{RQLDPC, RaptorQDecoder, RaptorQEncoder, RaptorQRealSymbolSession};
+    pub use super::{RQLDPC, RaptorQDecoder, RaptorQEncoder};
 }
 
 /// Legacy implementation module path retained for existing callers.

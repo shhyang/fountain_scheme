@@ -6,7 +6,7 @@ use fountain_engine::GF256;
 use fountain_engine::traits::HDPC;
 use fountain_engine::types::CodeParams;
 use fountain_engine::types::SolverType;
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 /// Validates that `mul_sparse_sh` and `mul_binary` produce consistent results for \(`D_s` `S_h`\).
 ///
@@ -96,7 +96,7 @@ pub fn validate_hdpc_mul_sparse<T: HDPC + ?Sized>(
 /// Validates that `mul_binary` and `mul_data` produce consistent results.
 ///
 /// This function compares `mul_binary` and `mul_data` for calculating \(DX\)
-/// where \(X\) is a binary matrix. This validation requires `fountain_utility`.
+/// where \(X\) is a binary matrix. This validation uses `fountain_operators::VecDataOperater`.
 ///
 /// # Arguments
 /// - `hdpc`: An instance of a type implementing the `HDPC` trait

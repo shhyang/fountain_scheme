@@ -6,7 +6,7 @@ use fountain_engine::types::*;
 use fountain_engine::{Decoder, Encoder};
 use fountain_scheme::HDPCLTCode;
 use fountain_scheme::validation::pseudo_rand::XorShift64;
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 /// Integration test: ordinary HDPC-LT encode/decode with R10 precoding.
 #[test]

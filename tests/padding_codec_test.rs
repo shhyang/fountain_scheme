@@ -1,14 +1,14 @@
 // Copyright (c) 2025 Shenghao Yang. All rights reserved.
 // Licensed under the MIT License. See LICENSE-MIT for details.
 
-//! Integration tests for [`fountain_utility::padding_codec`] with a real scheme.
+//! Integration tests for [`fountain_scheme::padding_codec`] with a real scheme.
 
 use fountain_engine::traits::{CodeScheme, DataOperator};
 use fountain_engine::types::{CodeType, DecodeStatus};
 use fountain_scheme::HDPCLTCode;
+use fountain_scheme::padding_codec::{BlockSizePolicy, PaddedDecoder, PaddedEncoder, WithSourceK};
 use fountain_scheme::validation::pseudo_rand::XorShift64;
-use fountain_utility::VecDataOperater;
-use fountain_utility::padding_codec::{BlockSizePolicy, PaddedDecoder, PaddedEncoder, WithSourceK};
+use fountain_operators::VecDataOperater;
 
 #[test]
 fn ordinary_padded_round_trip_with_source_k() {

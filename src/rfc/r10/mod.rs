@@ -16,12 +16,12 @@ pub use rand::rand;
 pub use scheme::Raptor10SysCode;
 pub use triple::{generate_triple, generate_triple_with_params};
 
-use fountain_utility::{PaddedDecoder, PaddedEncoder};
+use crate::{PaddedDecoder, PaddedEncoder};
 
-/// Padding-aware Raptor10 encoder ([`fountain_utility::PaddedEncoder`]).
+/// Padding-aware Raptor10 encoder ([`crate::PaddedEncoder`]).
 pub type Raptor10Encoder = PaddedEncoder<Raptor10SysCode>;
 
-/// Padding-aware Raptor10 decoder ([`fountain_utility::PaddedDecoder`]).
+/// Padding-aware Raptor10 decoder ([`crate::PaddedDecoder`]).
 pub type Raptor10Decoder = PaddedDecoder<Raptor10SysCode>;
 
 /// Legacy generator module path retained for existing callers.

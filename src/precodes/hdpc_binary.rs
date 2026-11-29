@@ -240,7 +240,7 @@ mod tests {
     use fountain_engine::traits::HDPC;
     use fountain_engine::types::CodeParams;
     use fountain_engine::types::SolverType;
-    use fountain_utility::VecDataOperater;
+    use fountain_operators::VecDataOperater;
     #[test]
     fn test_hdpc_10_mul_data() {
         let h = 10;

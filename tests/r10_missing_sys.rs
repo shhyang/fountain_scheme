@@ -1,7 +1,7 @@
 use fountain_engine::traits::{CodeScheme, DataOperator};
 use fountain_engine::types::DecodeStatus;
 use fountain_scheme::rfc::r10::{Raptor10Decoder, Raptor10Encoder, Raptor10SysCode};
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 #[test]
 fn r10_recovers_with_one_systematic_missing() {

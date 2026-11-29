@@ -2,6 +2,24 @@
 
 All notable changes to the published `fountain_scheme` crate are documented here.
 
+## [2.3.0] - 2026-11-29
+
+### Added
+
+- **Owns** `padding_codec` and `encoding_plan` (`BlockSizePolicy`, `PaddedEncoder`,
+  `PaddedDecoder`, `WithSourceK`, `EncodingPlan`, `install_systematic_operator_padding`).
+- Depends on `fountain_operators` **2.3.0** for golden `VecDataOperater` in validation.
+
+### Changed
+
+- Depends on `fountain_engine` **2.3.0** (not utility at runtime).
+- No `fountain_utility` dependency for this release (avoids a crates.io cycle with
+  utility 2.3 → scheme 2.3). HDPC-LT harness kept under `dev_examples/` until
+  utility 2.3.0 is published.
+- RFC RaptorQ / Raptor-10 padded aliases use local padding types.
+- `RaptorQRealSymbolSession` removed from this crate; use
+  `fountain_utility::PaddedRealSymbolSession` for bench sessions.
+
 ## [2.2.2] - 2026-11-28
 
 ### Changed

@@ -20,7 +20,7 @@ use crate::rfc::r10::generate_r10_parameters;
 /// - Supports systematic encoding
 use fountain_engine::traits::{CodeScheme, HDPC, LDPC};
 use fountain_engine::types::{CodeParams, CodeType, DecodingConfig, SubstitutionMethod};
-use fountain_utility::BlockSizePolicy;
+use crate::BlockSizePolicy;
 
 /// Raptor10 Systematic Code (RFC 5053)
 ///

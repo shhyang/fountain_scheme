@@ -6,7 +6,7 @@ use fountain_engine::types::*;
 use fountain_engine::{Decoder, Encoder};
 use fountain_scheme::LDPCLTCode;
 use fountain_scheme::validation::pseudo_rand::XorShift64;
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 /// LT encoding with R10-style LDPC precode: round-trip through encoder/decoder.
 #[test]

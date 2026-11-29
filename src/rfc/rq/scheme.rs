@@ -6,7 +6,7 @@ use fountain_engine::traits::DataOperator;
 use fountain_engine::traits::{CodeScheme, HDPC, LDPC};
 use fountain_engine::types::{CodeParams, CodeType, DecodingConfig, SubstitutionMethod};
 use fountain_engine::{Decoder, Encoder};
-use fountain_utility::{BlockSizePolicy, PaddedDecoder, PaddedEncoder};
+use crate::{BlockSizePolicy, PaddedDecoder, PaddedEncoder};
 
 #[derive(Clone, Debug)]
 pub enum LDPCType {
@@ -139,7 +139,7 @@ impl RaptorQSysCode {
         Decoder::new_with_operator_execute_only(self, operator)
     }
 
-    /// Padding-aware encoder ([`PaddedEncoder`](fountain_utility::PaddedEncoder)); same as [`Self::new_encoder`] when `K = K′`.
+    /// Padding-aware encoder ([`PaddedEncoder`]); same as [`Self::new_encoder`] when `K = K′`.
     pub fn padded_encoder(&self) -> PaddedEncoder<Self> {
         PaddedEncoder::new(self.clone())
     }
@@ -155,7 +155,7 @@ impl RaptorQSysCode {
         PaddedEncoder::new_with_operator(self.clone(), operator, symbol_len)
     }
 
-    /// Padding-aware decoder ([`PaddedDecoder`](fountain_utility::PaddedDecoder)).
+    /// Padding-aware decoder ([`PaddedDecoder`]).
     pub fn padded_decoder(&self) -> PaddedDecoder<Self> {
         PaddedDecoder::new(self.clone())
     }
@@ -350,7 +350,7 @@ mod tests {
             }
         }
 
-        let mut vec_data_operater = fountain_utility::VecDataOperater::new(symbol_size);
+        let mut vec_data_operater = fountain_operators::VecDataOperater::new(symbol_size);
         for (i, vector) in message_vectors.iter().enumerate() {
             vec_data_operater.insert_vector(vector, i);
         }
@@ -361,7 +361,7 @@ mod tests {
         }
 
         let mut decoder = config.new_decoder_with_operator(Box::new(
-            fountain_utility::VecDataOperater::new(symbol_size),
+            fountain_operators::VecDataOperater::new(symbol_size),
         ));
         let mut decoded = false;
         for coded_id in 0..k_prime {

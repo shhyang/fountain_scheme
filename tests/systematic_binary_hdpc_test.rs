@@ -6,7 +6,7 @@ use fountain_engine::types::*;
 use fountain_engine::{Decoder, Encoder};
 use fountain_scheme::BinaryHDPCLTCode;
 use fountain_scheme::validation::pseudo_rand::XorShift64;
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 mod common;
 use common::gen_random_matrix;

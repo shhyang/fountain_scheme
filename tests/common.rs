@@ -3,7 +3,7 @@
 
 use fountain_engine::DataManager;
 use fountain_engine::algebra::finite_field::GF256;
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 use rand::Rng;
 
 /// In-memory [`DataManager`] whose operator uses the same GF(256) as `field`.

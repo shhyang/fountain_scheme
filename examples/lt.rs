@@ -10,7 +10,7 @@
 use fountain_engine::*;
 use fountain_scheme::RandomLTCode;
 use fountain_scheme::validation::pseudo_rand::XorShift64;
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 fn main() {
     println!("=== LT Code Example ===");

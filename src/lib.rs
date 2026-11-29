@@ -7,6 +7,9 @@
 //!
 //! Prefer the code scheme types (`RandomLTCode`, `LDPCLTCode`, `HDPCLTCode`, `BinaryHDPCLTCode`).
 //! Use [`CodeType::Systematic`](fountain_engine::types::CodeType::Systematic) via `as_systematic()` where provided.
+//!
+//! **2.3:** Padding wrappers ([`PaddedEncoder`], [`BlockSizePolicy`]) and [`EncodingPlan`]
+//! live in this crate (not `fountain_utility`).
 
 /// Systematic encoder/decoder for LT codes with HDPC precode.
 pub mod binary_hdpc_lt_scheme;
@@ -32,9 +35,19 @@ pub mod types;
 /// Cross-validation utilities for LDPC and HDPC implementations.
 pub mod validation;
 
+/// Padding-aware encoder/decoder wrappers and [`BlockSizePolicy`].
+pub mod padding_codec;
+/// Deferred systematic-precoding plan.
+pub mod encoding_plan;
+
 pub use binary_hdpc_lt_scheme::*;
+pub use encoding_plan::EncodingPlan;
 pub use hdpc_lt_scheme::*;
 pub use ldpc_lt_scheme::*;
 pub use lt_scheme::*;
+pub use padding_codec::{
+    BlockSizePolicy, PaddedDecoder, PaddedEncoder, WithSourceK,
+    install_systematic_operator_padding,
+};
 
 pub use validation::*;

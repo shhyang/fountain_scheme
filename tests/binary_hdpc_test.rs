@@ -7,7 +7,7 @@ use fountain_engine::{Decoder, Encoder};
 use fountain_scheme::BinaryHDPCLTCode;
 use fountain_scheme::degree_sets::asymp_optimal_cdf;
 use fountain_scheme::validation::pseudo_rand::XorShift64;
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 /// Ordinary mode via [`BinaryHDPCLTCode::new_with_ideal_soliton`]
 #[test]

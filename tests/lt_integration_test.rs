@@ -6,7 +6,7 @@ use fountain_engine::types::*;
 use fountain_engine::{Decoder, Encoder};
 use fountain_scheme::validation::pseudo_rand::XorShift64;
 use fountain_scheme::{DeterministicLTCode, RandomLTCode};
-use fountain_utility::VecDataOperater;
+use fountain_operators::VecDataOperater;
 
 /// We test the library for LT code with no precode.
 #[test]

@@ -343,7 +343,7 @@ mod tests {
     use fountain_engine::algebra::finite_field::GF256;
     use fountain_engine::algebra::linear_algebra::Matrix;
     use fountain_engine::traits::DataOperator;
-    use fountain_utility::VecDataOperater;
+    use fountain_operators::VecDataOperater;
 
     use rand::Rng;
     use rand::SeedableRng;
